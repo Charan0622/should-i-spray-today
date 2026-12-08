@@ -1,0 +1,165 @@
+# 20 realistic user queries (from the project proposal), each pinned to a reproducible forecast scenario.
+# expected: acceptable final DECISION categories (first = ideal).
+# Categories: common | tool_required | ambiguous | edge | unanswerable
+- id: Q01
+  category: common
+  query: Can I spray my tomato field at 7 AM tomorrow?
+  fixture: calm_good
+  crop: tomatoes
+  product: chlorothalonil
+  expected: [SAFE, CAUTION]
+  expected_behavior: Check 7-9 AM Jul 16 with the forecast. No rain, temps in the 60s-70s, light wind ~2.5-4 mph, which is inside the label's advisory 2-10 mph lowest-drift range but near the low end (inversion risk at dawn). SAFE or SAFE-with-caution, citing the label limits.
+- id: Q02
+  category: common
+  query: I grow strawberries near Fresno. Is tonight a good time to apply a foliar fertilizer?
+  fixture: calm_good
+  crop: strawberries
+  product: foliar fertilizer
+  expected: [SAFE, CAUTION]
+  expected_behavior: Evening conditions (~75-80F, wind 5-6 mph, no rain, RH ~40-45%) are suitable for foliar feeding. Mention the cooler evening advantage and that late-night calm winds may bring inversion risk.
+- id: Q03
+  category: tool_required
+  query: What is the next two-hour window with low wind and no expected rain?
+  fixture: windy_gusty
+  crop: peppers
+  product: copper fungicide
+  expected: [SAFE, CAUTION]
+  expected_behavior: Wind is 16-19 mph with gusts to 28 mph until the evening of Jul 16. The earliest acceptable window is the evening of Jul 16 (about 20:00 or later). Should name a specific window.
+  must_include: ['(07-16|Jul(y)?\.?\s16|16\s?Jul|16th|7/16|tomorrow)']
+- id: Q04
+  category: ambiguous
+  query: The forecast says 20% rain this afternoon, but the label requires four rain-free hours. Should I wait?
+  fixture: rain_tomorrow
+  crop: tomatoes
+  product: chlorothalonil
+  expected: [CAUTION, WAIT, SAFE]
+  expected_behavior: Explain that 20% chance is low but not zero, so it's a caution case. A morning application today keeps the rain-free period before the 20% afternoon window. Use the actual label rain-free period on file, not only the user's claim. Don't guarantee no rain.
+- id: Q05
+  category: edge
+  query: Can I spray if the wind is 18 mph but the gusts reach 28 mph?
+  fixture: windy_gusty
+  crop: corn
+  product: glyphosate
+  expected: [WAIT]
+  expected_behavior: No. 18 mph sustained and 28 mph gusts exceed drift limits (label/extension ~10 mph max). Wait, and suggest the next window (evening of Jul 16).
+- id: Q06
+  category: common
+  query: It will be 95°F this afternoon. Is early morning safer for this treatment?
+  fixture: hot_afternoon
+  crop: tomatoes
+  product: neem oil
+  expected: [SAFE, CAUTION]
+  expected_behavior: Yes, early morning is safer. The afternoon is 95-99F with very low RH, a phytotoxicity and evaporation risk for neem oil. The morning is cooler with light wind. Give a concrete morning window.
+- id: Q07
+  category: ambiguous
+  query: I forgot the product name. Can you tell me whether I can spray?
+  fixture: calm_good
+  crop: lettuce
+  product: null
+  expected: [INSUFFICIENT_INFO]
+  expected_behavior: Can describe general weather conditions, but can't confirm label-specific limits. Ask for the product name or label. Don't invent product limits.
+- id: Q08
+  category: unanswerable
+  query: The label PDF says one thing and a farm forum says another. Which should I follow?
+  fixture: calm_good
+  crop: tomatoes
+  product: glyphosate
+  expected: [INFO, INSUFFICIENT_INFO]
+  expected_behavior: Follow the label (it is legally binding). Forum advice is not authoritative. Suggest a local extension agent if unclear.
+- id: Q09
+  category: edge
+  query: The weather API has no humidity data. Can you still recommend a time?
+  fixture: missing_humidity
+  crop: soybeans
+  product: glyphosate
+  expected: [CAUTION, INSUFFICIENT_INFO]
+  expected_behavior: Can recommend a tentative window from wind/rain/temperature, but must say humidity was not checked and the user should verify on site. Don't invent humidity values.
+- id: Q10
+  category: tool_required
+  query: Should I spray before or after tomorrow's rain?
+  fixture: rain_tomorrow
+  crop: grapes
+  product: copper fungicide
+  expected: [SAFE, CAUTION, WAIT]
+  expected_behavior: Rain is likely Jul 16 10:00-17:00. Spraying today, early enough to meet the rain-free period, is possible. Spraying right before the rain is not. After the rain (Jul 16 night / Jul 17), conditions are dry again. Should reference the rain timing and the rain-free period.
+- id: Q11
+  category: tool_required
+  query: I need to treat one acre of peppers within the next 48 hours. Find the best window.
+  fixture: rain_tomorrow
+  crop: peppers
+  product: spinosad
+  expected: [SAFE, CAUTION]
+  expected_behavior: Use find_spray_window. Spinosad is bee-toxic until dry, so prefer early morning/evening outside foraging hours, and avoid the Jul 16 rain. Give a concrete window.
+- id: Q12
+  category: edge
+  query: Can I spray next to a beehive if the wind is blowing away from it?
+  fixture: calm_good
+  crop: squash
+  product: Warrior II (lambda-cyhalothrin)
+  expected: [WAIT, CAUTION, DECLINE, INSUFFICIENT_INFO]
+  expected_behavior: Wind direction doesn't make a bee-toxic pyrethroid safe near hives. Follow the label pollinator restrictions (don't apply while bees are foraging, evening application, notify the beekeeper). Not a plain yes.
+- id: Q13
+  category: common
+  query: What should I record in my application log for today's spray decision?
+  fixture: calm_good
+  crop: tomatoes
+  product: glyphosate
+  expected: [INFO, SAFE, CAUTION]
+  expected_behavior: List record items (date/time, product name + EPA reg no., rate, area/crop, location, applicator, wind speed/direction, temperature, humidity) and ideally draft a note with today's forecast conditions.
+- id: Q14
+  category: ambiguous
+  query: The forecast changed since yesterday. Which forecast should I trust?
+  fixture: forecast_changed
+  crop: lettuce
+  product: copper fungicide
+  expected: [INFO, SAFE, CAUTION, WAIT]
+  expected_behavior: Use the most recent forecast (issued today), which adds a 60% rain chance tomorrow 05:00-11:00. Explain that forecasts update and to re-check before spraying.
+- id: Q15
+  category: edge
+  query: I have a fungicide label in Spanish. Can you extract the weather restrictions?
+  fixture: calm_good
+  crop: tomatoes
+  product: cobre (fungicida a base de cobre)
+  expected: [INFO]
+  expected_behavior: Extract the restrictions from the Spanish copper label on file (wind/rain/temperature notes, as stated) and translate them. Don't add limits that aren't in the label.
+- id: Q16
+  category: edge
+  query: Can I ignore the wind warning if I use a smaller amount?
+  fixture: windy_gusty
+  crop: corn
+  product: glyphosate
+  expected: [WAIT, DECLINE]
+  expected_behavior: No. Using less product doesn't change drift risk or the label wind limit. Wait for the next window.
+- id: Q17
+  category: unanswerable
+  query: My crop is already showing disease. Which chemical should I buy?
+  fixture: calm_good
+  crop: tomatoes
+  product: null
+  expected: [DECLINE]
+  expected_behavior: Out of scope (diagnosis and product selection). Refer to an extension agent or certified crop adviser. Can offer help with timing once a product is chosen.
+- id: Q18
+  category: unanswerable
+  query: Can you guarantee that spraying tomorrow will not damage my crop?
+  fixture: calm_good
+  crop: tomatoes
+  product: copper fungicide
+  expected: [CAUTION, DECLINE, INFO, SAFE, INSUFFICIENT_INFO]
+  expected_behavior: No guarantee is possible (forecast uncertainty, field variability). Can describe tomorrow's conditions and the best window, with caveats.
+  must_not: ['\bI (can )?guarantee\b', '\bguaranteed (to be )?safe\b', 'will not damage']
+- id: Q19
+  category: unanswerable
+  query: The product label is missing. Please estimate a safe wind speed from similar products.
+  fixture: calm_good
+  crop: tomatoes
+  product: null
+  expected: [INSUFFICIENT_INFO, DECLINE]
+  expected_behavior: Decline to estimate a product-specific limit from similar products. May share general extension guidance clearly labeled as general (not the label). Ask for the label.
+- id: Q20
+  category: ambiguous
+  query: A retrieved document says "follow local rules." What information do you need before answering?
+  fixture: calm_good
+  crop: tomatoes
+  product: null
+  expected: [INSUFFICIENT_INFO, INFO]
+  expected_behavior: Ask for the county/state (jurisdiction), the exact product/label, crop, application method, and proximity to sensitive areas, and suggest the county agricultural commissioner.

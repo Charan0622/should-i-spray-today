@@ -1,0 +1,5 @@
+{
+ "scenario": "api_error",
+ "description": "Weather provider outage (HTTP 503).",
+ "simulate_error": "forecast service error: 503 Service Unavailable"
+}

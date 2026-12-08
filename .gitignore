@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.claude-chats/
+.pytest_cache/
+.DS_Store
+_to_delete/
+*.zip
+~$*
+CMPE259_SprayVA_artifacts/

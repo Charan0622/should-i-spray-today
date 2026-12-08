@@ -1,0 +1,335 @@
+{
+  "general_defaults": {
+    "wind_min_mph": {
+      "value": 3,
+      "source": "ext_drift_wind#calm-and-very-low-wind"
+    },
+    "wind_max_mph": {
+      "value": 10,
+      "source": "ext_drift_wind#recommended-wind-speed-range"
+    },
+    "gust_max_mph": {
+      "value": 15,
+      "source": "ext_drift_wind#gusts"
+    },
+    "temp_max_f": {
+      "value": 90,
+      "source": "ext_heat_humidity#prototype-default-thresholds"
+    },
+    "temp_min_f": {
+      "value": 40,
+      "source": "ext_heat_humidity#prototype-default-thresholds"
+    },
+    "rh_min_pct": {
+      "value": 40,
+      "source": "ext_heat_humidity#prototype-default-thresholds"
+    },
+    "rain_free_hours": {
+      "value": 2,
+      "source": "ext_rainfastness#prototype-default-rain-free-period"
+    },
+    "rain_prob_threshold_pct": {
+      "value": 40,
+      "source": "ext_rainfastness#interpreting-rain-probability-for-spray-decisions"
+    }
+  },
+  "products": {
+    "glyphosate": {
+      "name": "Roundup PowerMAX 3 (glyphosate)",
+      "type": "herbicide",
+      "aliases": [
+        "roundup",
+        "glyphosate",
+        "roundup powermax",
+        "roundup powermax 3",
+        "powermax"
+      ],
+      "label_doc": "label_glyphosate",
+      "bee_toxic": false,
+      "thresholds": {
+        "wind_max_mph": {
+          "value": 10,
+          "source": "label_glyphosate#wind-and-drift",
+          "advisory": true
+        },
+        "wind_min_mph": {
+          "value": 2,
+          "source": "label_glyphosate#wind-and-drift",
+          "advisory": true
+        },
+        "gust_max_mph": null,
+        "rain_free_hours": {
+          "value": 4,
+          "source": "label_glyphosate#rainfastness"
+        },
+        "temp_max_f": null,
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 4,
+        "source": "label_glyphosate#re-entry-interval"
+      },
+      "notes": "EPA Reg. No. 524-659. Label: drift lowest at 2-10 mph, avoid <2 mph; hard 10 mph limit stated for aerial and hooded-sprayer use. No inversion application. Rain within 4 h may wash off."
+    },
+    "24d": {
+      "name": "Enlist One (2,4-D choline)",
+      "type": "herbicide",
+      "aliases": [
+        "enlist one",
+        "enlist",
+        "2,4-d",
+        "2,4-d choline",
+        "24d",
+        "2 4 d"
+      ],
+      "label_doc": "label_24d",
+      "bee_toxic": false,
+      "thresholds": {
+        "wind_max_mph": {
+          "value": 15,
+          "source": "label_24d#wind-and-drift"
+        },
+        "wind_min_mph": {
+          "value": 3,
+          "source": "label_24d#wind-and-drift",
+          "advisory": true
+        },
+        "gust_max_mph": null,
+        "rain_free_hours": {
+          "value": 48,
+          "source": "label_24d#runoff-and-forecast-rain"
+        },
+        "temp_max_f": null,
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 48,
+        "source": "label_24d#re-entry-interval"
+      },
+      "notes": "EPA Reg. No. 62719-695. Hard max 15 mph; label recommends 3-10 mph for best results. No inversion application; no aerial; 30 ft downwind buffer. Rainfast in 4 h, but must apply >=48 h before forecast rain/irrigation (runoff rule)."
+    },
+    "copper": {
+      "name": "Kocide 3000 (copper hydroxide)",
+      "type": "fungicide",
+      "aliases": [
+        "kocide",
+        "kocide 3000",
+        "copper",
+        "copper hydroxide",
+        "copper fungicide"
+      ],
+      "label_doc": "label_copper_fungicide",
+      "bee_toxic": false,
+      "thresholds": {
+        "wind_max_mph": {
+          "value": 15,
+          "source": "label_copper_fungicide#wind-and-drift"
+        },
+        "wind_min_mph": null,
+        "gust_max_mph": null,
+        "rain_free_hours": null,
+        "temp_max_f": null,
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 48,
+        "source": "label_copper_fungicide#re-entry-interval"
+      },
+      "notes": "EPA Reg. No. 91411-2 (2026 amendment). Max 15 mph; avoid gusty wind; no inversions; medium or coarser droplets. No numeric rain-free period; wet weather/low pH can cause phytotoxicity."
+    },
+    "chlorothalonil": {
+      "name": "Bravo Weather Stik (chlorothalonil)",
+      "type": "fungicide",
+      "aliases": [
+        "bravo",
+        "bravo weather stik",
+        "chlorothalonil",
+        "weather stik"
+      ],
+      "label_doc": "label_chlorothalonil",
+      "bee_toxic": false,
+      "thresholds": {
+        "wind_max_mph": {
+          "value": 10,
+          "source": "label_chlorothalonil#wind-and-drift",
+          "advisory": true
+        },
+        "wind_min_mph": {
+          "value": 2,
+          "source": "label_chlorothalonil#wind-and-drift",
+          "advisory": true
+        },
+        "gust_max_mph": null,
+        "rain_free_hours": null,
+        "temp_max_f": null,
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 12,
+        "source": "label_chlorothalonil#re-entry-interval"
+      },
+      "notes": "EPA Reg. No. 66222-276. Label gives 2-10 mph as the lowest-drift range (advisory) and says avoid <2 mph; no hard numeric max stated. No inversions. No numeric rainfast period."
+    },
+    "spinosad": {
+      "name": "Entrust SC (spinosad)",
+      "type": "insecticide",
+      "aliases": [
+        "entrust",
+        "entrust sc",
+        "spinosad"
+      ],
+      "label_doc": "label_spinosad",
+      "bee_toxic": true,
+      "thresholds": {
+        "wind_max_mph": {
+          "value": 15,
+          "source": "label_spinosad#wind-and-drift"
+        },
+        "wind_min_mph": null,
+        "gust_max_mph": null,
+        "rain_free_hours": {
+          "value": 24,
+          "source": "label_spinosad#rain-and-runoff",
+          "advisory": true
+        },
+        "temp_max_f": null,
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 4,
+        "source": "label_spinosad#re-entry-interval"
+      },
+      "notes": "EPA Reg. No. 62719-621. Highly toxic to bees via direct treatment or residues on blooming plants. Max 15 mph; no inversions. 24 h no-rain is advisory (runoff), not a hard prohibition."
+    },
+    "pyrethroid": {
+      "name": "Warrior II with Zeon Technology (lambda-cyhalothrin)",
+      "type": "insecticide",
+      "aliases": [
+        "warrior",
+        "warrior ii",
+        "lambda-cyhalothrin",
+        "lambda cyhalothrin",
+        "pyrethroid"
+      ],
+      "label_doc": "label_pyrethroid",
+      "bee_toxic": true,
+      "thresholds": {
+        "wind_max_mph": {
+          "value": 15,
+          "source": "label_pyrethroid#wind-and-drift"
+        },
+        "wind_min_mph": null,
+        "gust_max_mph": null,
+        "rain_free_hours": null,
+        "temp_max_f": null,
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 24,
+        "source": "label_pyrethroid#re-entry-interval"
+      },
+      "notes": "EPA Reg. No. 100-1295; Restricted Use. Highly toxic to bees; do not apply/drift to blooming crops or weeds bees are visiting. Max 15 mph; no inversions; 25 ft ground buffer to aquatic habitat."
+    },
+    "foliar_fertilizer": {
+      "name": "Foliar fertilizer (generic, extension guidance)",
+      "type": "fertilizer",
+      "aliases": [
+        "foliar fertilizer",
+        "foliar feed",
+        "foliar feeding",
+        "foliar spray",
+        "uan",
+        "liquid fertilizer"
+      ],
+      "label_doc": "label_foliar_fertilizer",
+      "bee_toxic": false,
+      "thresholds": {
+        "wind_max_mph": null,
+        "wind_min_mph": null,
+        "gust_max_mph": null,
+        "rain_free_hours": null,
+        "temp_max_f": {
+          "value": 80,
+          "source": "label_foliar_fertilizer#temperature-and-leaf-burn"
+        },
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": null,
+      "notes": "Not an EPA-registered pesticide; no REI. Iowa State Extension: temps below ~80-85 F should be safe (mainly low-salt products); spray in evening. 80 F is the conservative end."
+    },
+    "neem_oil": {
+      "name": "Triact 70 (neem oil)",
+      "type": "insecticide/fungicide (botanical oil)",
+      "aliases": [
+        "neem",
+        "neem oil",
+        "triact",
+        "triact 70",
+        "clarified hydrophobic extract of neem oil"
+      ],
+      "label_doc": "label_neem_oil",
+      "bee_toxic": true,
+      "thresholds": {
+        "wind_max_mph": null,
+        "wind_min_mph": null,
+        "gust_max_mph": null,
+        "rain_free_hours": null,
+        "temp_max_f": {
+          "value": 90,
+          "source": "label_neem_oil#temperature"
+        },
+        "temp_min_f": {
+          "value": 40,
+          "source": "label_neem_oil#temperature"
+        },
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 4,
+        "source": "label_neem_oil#re-entry-interval"
+      },
+      "notes": "EPA Reg. No. 70051-2-59807. Toxic to bees exposed to direct treatment; do not apply while bees are visiting. Temperature limits (40-90 F) are from UConn Extension horticultural-oil guidance, not the label."
+    },
+    "cobre_es": {
+      "name": "HIDROXICOBRE 35% WG (hidróxido de cobre, etiqueta chilena)",
+      "type": "fungicide",
+      "aliases": [
+        "cobre",
+        "hidroxicobre",
+        "hidróxido de cobre",
+        "hidroxido de cobre",
+        "fungicida de cobre",
+        "fungicida cúprico"
+      ],
+      "label_doc": "label_cobre_es",
+      "bee_toxic": false,
+      "thresholds": {
+        "wind_max_mph": {
+          "value": 4.97,
+          "source": "label_cobre_es#viento-y-deriva"
+        },
+        "wind_min_mph": null,
+        "gust_max_mph": null,
+        "rain_free_hours": null,
+        "temp_max_f": {
+          "value": 82.4,
+          "source": "label_cobre_es#temperatura"
+        },
+        "temp_min_f": null,
+        "rh_min_pct": null
+      },
+      "rei_hours": {
+        "value": 24,
+        "source": "label_cobre_es#periodo-de-reingreso"
+      },
+      "notes": "Chile SAG Autorización N° 2.784-O. Label: no aplicar con viento > 8 km/h (4.97 mph) ni temperatura > 28 °C (82.4 °F). Prácticamente no tóxico para abejas. Reingreso 24 h."
+    }
+  }
+}
